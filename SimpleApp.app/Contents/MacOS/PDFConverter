@@ -1,0 +1,19 @@
+#!/bin/bash
+
+# 获取应用程序路径
+APP_PATH="$(dirname "$0")/.."
+RESOURCES_PATH="$APP_PATH/Resources"
+
+# 设置环境变量
+export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+
+# 检查Python
+if ! command -v /usr/bin/python3 &> /dev/null; then
+    osascript -e 'display alert "Python Required" message "Python 3 is required to run this application." buttons {"OK"} default button "OK"'
+    exit 1
+fi
+
+# 启动GUI
+cd "$RESOURCES_PATH"
+export TK_SILENCE_DEPRECATION=1
+/usr/bin/python3 simple_gui.py

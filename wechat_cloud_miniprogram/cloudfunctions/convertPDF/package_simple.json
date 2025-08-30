@@ -1,0 +1,9 @@
+{
+  "name": "convertPDF",
+  "version": "1.0.0",
+  "description": "PDF转EPUB转换云函数 - 简化测试版本",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

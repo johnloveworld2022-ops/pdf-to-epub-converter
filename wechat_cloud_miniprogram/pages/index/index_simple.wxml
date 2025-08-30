@@ -1,0 +1,22 @@
+<!-- 简化版index.wxml - 用于测试基本功能 -->
+<view class="container">
+  <view class="header">
+    <text class="title">{{message}}</text>
+  </view>
+  
+  <view class="status">
+    <text>状态: {{status}}</text>
+  </view>
+  
+  <view class="buttons">
+    <button type="primary" bindtap="onTestClick">测试功能</button>
+    <button type="default" bindtap="onChooseFile">选择文件</button>
+  </view>
+  
+  <view class="logs">
+    <text class="logs-title">启动日志:</text>
+    <block wx:for="{{logs}}" wx:key="*this">
+      <text class="log-item">{{item}}</text>
+    </block>
+  </view>
+</view>

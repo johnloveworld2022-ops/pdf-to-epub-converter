@@ -1,0 +1,10 @@
+PyPDF2>=3.0.0
+ebooklib>=0.18
+Pillow>=9.0.0
+tkinter
+reportlab>=3.6.0
+python-docx>=0.8.11
+pdfplumber>=0.7.0
+pytesseract>=0.3.10
+opencv-python>=4.5.0
+numpy>=1.21.0

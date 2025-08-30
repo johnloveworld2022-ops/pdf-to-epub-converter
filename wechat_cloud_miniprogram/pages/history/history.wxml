@@ -1,0 +1,4 @@
+<!-- pages/history/history.wxml -->
+<view class="container">
+  <text>转换历史页面</text>
+</view>

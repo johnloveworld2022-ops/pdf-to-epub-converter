@@ -1,0 +1,104 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 头部标题 -->
+  <view class="card text-center mb-32">
+    <view class="title">
+      <text class="icon">📄</text>
+      <text class="title-text">PDF转EPUB转换器</text>
+    </view>
+    <view class="subtitle text-secondary mt-16">
+      支持普通PDF和扫描版PDF转换
+    </view>
+  </view>
+
+  <!-- 文件选择区域 -->
+  <view class="card mb-32">
+    <view class="section-title mb-16">选择PDF文件</view>
+    
+    <view wx:if="{{!selectedFile}}" class="upload-area" bindtap="chooseFile">
+      <view class="upload-icon">📁</view>
+      <view class="upload-text">点击选择PDF文件</view>
+      <view class="upload-hint text-secondary">支持最大50MB的PDF文件</view>
+    </view>
+
+    <view wx:else class="file-info">
+      <view class="file-item">
+        <view class="file-icon">📄</view>
+        <view class="file-details">
+          <view class="file-name">{{selectedFile.name}}</view>
+          <view class="file-size text-secondary">{{formatFileSize(selectedFile.size)}}</view>
+        </view>
+        <view class="file-actions">
+          <button class="btn-remove" bindtap="clearFile">移除</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 转换选项 -->
+  <view class="card mb-32">
+    <view class="section-title mb-16">转换选项</view>
+    
+    <view class="option-item">
+      <view class="option-label">
+        <view class="option-title">使用OCR识别</view>
+        <view class="option-desc text-secondary">适用于扫描版PDF文件</view>
+      </view>
+      <switch checked="{{useOCR}}" bindchange="toggleOCR" color="#1976D2"/>
+    </view>
+  </view>
+
+  <!-- 转换按钮和进度 -->
+  <view class="card">
+    <button 
+      class="convert-btn {{isConverting ? 'converting' : ''}}" 
+      bindtap="startConvert"
+      disabled="{{!selectedFile || isConverting}}"
+    >
+      <view wx:if="{{isConverting}}" class="btn-content">
+        <view class="loading-icon">⏳</view>
+        <text>转换中...</text>
+      </view>
+      <view wx:else class="btn-content">
+        <view class="btn-icon">🔄</view>
+        <text>开始转换</text>
+      </view>
+    </button>
+
+    <!-- 进度条 -->
+    <view wx:if="{{isConverting}}" class="progress-section mt-32">
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{progress}}%"></view>
+      </view>
+      <view class="progress-text text-center mt-16">{{statusMessage}}</view>
+    </view>
+
+    <!-- 状态信息 -->
+    <view wx:else class="status-text text-center mt-16 text-secondary">
+      {{statusMessage}}
+    </view>
+  </view>
+
+  <!-- 功能说明 -->
+  <view class="card mt-32">
+    <view class="section-title mb-16">功能特点</view>
+    <view class="feature-list">
+      <view class="feature-item">
+        <text class="feature-icon">✅</text>
+        <text class="feature-text">支持普通PDF文件转换</text>
+      </view>
+      <view class="feature-item">
+        <text class="feature-icon">🔍</text>
+        <text class="feature-text">OCR识别扫描版PDF</text>
+      </view>
+      <view class="feature-item">
+        <text class="feature-icon">📱</text>
+        <text class="feature-text">手机端便捷操作</text>
+      </view>
+      <view class="feature-item">
+        <text class="feature-icon">🔒</text>
+        <text class="feature-text">文件安全处理</text>
+      </view>
+    </view>
+  </view>
+</view>

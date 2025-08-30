@@ -1,0 +1,4 @@
+<!-- pages/result/result.wxml -->
+<view class="container">
+  <text>转换结果页面</text>
+</view>

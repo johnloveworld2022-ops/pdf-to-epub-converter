@@ -1,0 +1,95 @@
+<!--pages/result/result.wxml-->
+<view class="container">
+  <!-- 成功提示 -->
+  <view class="card text-center mb-32">
+    <view class="success-icon">✅</view>
+    <view class="success-title">转换完成！</view>
+    <view class="success-desc text-secondary mt-16">
+      您的PDF文件已成功转换为EPUB格式
+    </view>
+  </view>
+
+  <!-- 文件信息 -->
+  <view class="card mb-32">
+    <view class="section-title mb-16">转换结果</view>
+    
+    <view class="file-result">
+      <view class="file-icon">📚</view>
+      <view class="file-info">
+        <view class="file-name">{{fileName}}</view>
+        <view class="file-type text-secondary">EPUB电子书格式</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 下载按钮 -->
+  <view class="card mb-32">
+    <button 
+      class="download-btn {{isDownloading ? 'downloading' : ''}}"
+      bindtap="downloadFile"
+      disabled="{{isDownloading}}"
+    >
+      <view wx:if="{{isDownloading}}" class="btn-content">
+        <view class="loading-icon">⬇️</view>
+        <text>下载中... {{downloadProgress}}%</text>
+      </view>
+      <view wx:else class="btn-content">
+        <view class="btn-icon">📥</view>
+        <text>下载EPUB文件</text>
+      </view>
+    </button>
+
+    <!-- 下载进度条 -->
+    <view wx:if="{{isDownloading}}" class="progress-section mt-16">
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{downloadProgress}}%"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="card mb-32">
+    <view class="section-title mb-16">更多操作</view>
+    
+    <view class="action-buttons">
+      <button class="action-btn" bindtap="copyDownloadLink">
+        <view class="action-icon">🔗</view>
+        <text>复制链接</text>
+      </button>
+      
+      <button class="action-btn" bindtap="convertAgain">
+        <view class="action-icon">🔄</view>
+        <text>重新转换</text>
+      </button>
+      
+      <button class="action-btn" bindtap="viewHistory">
+        <view class="action-icon">📋</view>
+        <text>查看历史</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- 使用提示 -->
+  <view class="card">
+    <view class="section-title mb-16">使用提示</view>
+    
+    <view class="tips-list">
+      <view class="tip-item">
+        <text class="tip-icon">💡</text>
+        <text class="tip-text">EPUB文件可在多种电子书阅读器中打开</text>
+      </view>
+      <view class="tip-item">
+        <text class="tip-icon">📱</text>
+        <text class="tip-text">推荐使用微信读书、Kindle等应用阅读</text>
+      </view>
+      <view class="tip-item">
+        <text class="tip-icon">💾</text>
+        <text class="tip-text">文件将在服务器保存7天，请及时下载</text>
+      </view>
+      <view class="tip-item">
+        <text class="tip-icon">🔒</text>
+        <text class="tip-text">我们重视您的隐私，不会保存文件内容</text>
+      </view>
+    </view>
+  </view>
+</view>

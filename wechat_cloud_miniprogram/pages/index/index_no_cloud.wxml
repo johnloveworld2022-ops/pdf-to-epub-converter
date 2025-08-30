@@ -1,0 +1,63 @@
+<!-- pages/index/index.wxml - 无云开发测试版本 -->
+<view class="container">
+  <!-- 标题区域 -->
+  <view class="header">
+    <text class="title">PDF转EPUB转换器</text>
+    <text class="subtitle">测试模式</text>
+  </view>
+
+  <!-- 状态显示 -->
+  <view class="status-section">
+    <text class="status-text">{{statusMessage}}</text>
+    <view wx:if="{{isConverting}}" class="progress-container">
+      <progress percent="{{progress}}" show-info stroke-width="8" activeColor="#1976D2"/>
+    </view>
+  </view>
+
+  <!-- 文件选择区域 -->
+  <view class="file-section">
+    <view wx:if="{{!selectedFile}}" class="file-picker" bindtap="chooseFile">
+      <view class="file-icon">📄</view>
+      <text class="file-text">点击选择PDF文件</text>
+      <text class="file-hint">支持PDF格式，最大50MB</text>
+    </view>
+    
+    <view wx:else class="file-info">
+      <view class="file-details">
+        <text class="file-name">{{selectedFile.name}}</text>
+        <text class="file-size">{{formatFileSize(selectedFile.size)}}</text>
+      </view>
+      <button class="clear-btn" size="mini" bindtap="clearFile">重新选择</button>
+    </view>
+  </view>
+
+  <!-- 选项区域 -->
+  <view class="options-section">
+    <view class="option-item">
+      <text class="option-label">使用OCR识别（测试）</text>
+      <switch checked="{{useOCR}}" bindchange="toggleOCR" color="#1976D2"/>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="button-section">
+    <button 
+      class="convert-btn" 
+      type="primary" 
+      bindtap="startConvert"
+      disabled="{{!selectedFile || isConverting}}"
+      loading="{{isConverting}}">
+      {{isConverting ? '转换中...' : '开始转换（测试）'}}
+    </button>
+    
+    <button class="history-btn" bindtap="viewHistory">查看测试历史</button>
+  </view>
+
+  <!-- 说明区域 -->
+  <view class="info-section">
+    <text class="info-title">测试模式说明：</text>
+    <text class="info-text">• 当前为测试模式，不会进行实际转换</text>
+    <text class="info-text">• 可以测试文件选择和界面功能</text>
+    <text class="info-text">• 实际转换需要配置云开发环境</text>
+  </view>
+</view>

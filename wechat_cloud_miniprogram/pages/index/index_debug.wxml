@@ -1,0 +1,63 @@
+<!-- 调试版本的index.wxml -->
+<view class="container">
+  <!-- 标题区域 -->
+  <view class="header">
+    <text class="title">PDF转EPUB转换器</text>
+    <text class="subtitle">调试模式</text>
+  </view>
+
+  <!-- 状态显示 -->
+  <view class="status-section">
+    <text class="status-text">{{statusMessage}}</text>
+    <view wx:if="{{isConverting}}" class="progress-container">
+      <progress percent="{{progress}}" show-info stroke-width="8" activeColor="#1976D2"/>
+    </view>
+  </view>
+
+  <!-- 文件选择区域 -->
+  <view class="file-section">
+    <view wx:if="{{!selectedFile}}" class="file-picker" bindtap="chooseFile">
+      <view class="file-icon">📄</view>
+      <text class="file-text">点击选择PDF文件</text>
+      <text class="file-hint">支持PDF格式，最大50MB</text>
+    </view>
+    
+    <view wx:else class="file-info">
+      <view class="file-details">
+        <text class="file-name">{{selectedFile.name}}</text>
+        <text class="file-size">{{formatFileSize(selectedFile.size)}}</text>
+      </view>
+      <button class="clear-btn" size="mini" bindtap="clearFile">重新选择</button>
+    </view>
+  </view>
+
+  <!-- 选项区域 -->
+  <view class="options-section">
+    <view class="option-item">
+      <text class="option-label">使用OCR识别</text>
+      <switch checked="{{useOCR}}" bindchange="toggleOCR" color="#1976D2"/>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="button-section">
+    <button 
+      class="convert-btn" 
+      type="primary" 
+      bindtap="startConvert"
+      disabled="{{!selectedFile || isConverting}}"
+      loading="{{isConverting}}">
+      {{isConverting ? '转换中...' : '开始转换'}}
+    </button>
+    
+    <button class="debug-btn" bindtap="showDebugInfo">查看调试信息</button>
+  </view>
+
+  <!-- 调试信息区域 -->
+  <view class="debug-section">
+    <text class="debug-title">实时调试信息：</text>
+    <view class="debug-list">
+      <text wx:for="{{debugInfo}}" wx:key="index" class="debug-item">{{item}}</text>
+    </view>
+  </view>
+</view>

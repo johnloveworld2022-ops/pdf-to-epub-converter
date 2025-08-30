@@ -1,0 +1,222 @@
+/* pages/index/index.wxss */
+.container {
+  padding: 32rpx;
+  min-height: 100vh;
+}
+
+/* 标题样式 */
+.title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16rpx;
+}
+
+.icon {
+  font-size: 48rpx;
+}
+
+.title-text {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #1976D2;
+}
+
+.subtitle {
+  font-size: 28rpx;
+  margin-top: 16rpx;
+}
+
+/* 区域标题 */
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+/* 文件上传区域 */
+.upload-area {
+  border: 2rpx dashed #ddd;
+  border-radius: 16rpx;
+  padding: 80rpx 32rpx;
+  text-align: center;
+  background-color: #fafafa;
+  transition: all 0.3s ease;
+}
+
+.upload-area:active {
+  background-color: #f0f0f0;
+  border-color: #1976D2;
+}
+
+.upload-icon {
+  font-size: 64rpx;
+  margin-bottom: 16rpx;
+}
+
+.upload-text {
+  font-size: 32rpx;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.upload-hint {
+  font-size: 24rpx;
+}
+
+/* 文件信息 */
+.file-info {
+  border: 1rpx solid #e0e0e0;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  background-color: #f9f9f9;
+}
+
+.file-item {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.file-icon {
+  font-size: 40rpx;
+}
+
+.file-details {
+  flex: 1;
+}
+
+.file-name {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 4rpx;
+  word-break: break-all;
+}
+
+.file-size {
+  font-size: 24rpx;
+}
+
+.btn-remove {
+  background-color: #ff5722;
+  color: white;
+  border: none;
+  border-radius: 8rpx;
+  padding: 12rpx 24rpx;
+  font-size: 24rpx;
+}
+
+/* 选项设置 */
+.option-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 0;
+}
+
+.option-label {
+  flex: 1;
+}
+
+.option-title {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 4rpx;
+}
+
+.option-desc {
+  font-size: 24rpx;
+}
+
+/* 转换按钮 */
+.convert-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #1976D2, #1565C0);
+  color: white;
+  border: none;
+  border-radius: 12rpx;
+  padding: 32rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.convert-btn:disabled {
+  background: #ccc;
+  color: #999;
+}
+
+.convert-btn.converting {
+  background: linear-gradient(135deg, #FF9800, #F57C00);
+}
+
+.btn-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+}
+
+.btn-icon, .loading-icon {
+  font-size: 28rpx;
+}
+
+.loading-icon {
+  animation: rotate 1s linear infinite;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 进度条 */
+.progress-section {
+  margin-top: 32rpx;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 8rpx;
+  background-color: #e0e0e0;
+  border-radius: 4rpx;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #1976D2, #2196F3);
+  border-radius: 4rpx;
+  transition: width 0.3s ease;
+}
+
+.progress-text {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.status-text {
+  font-size: 28rpx;
+}
+
+/* 功能特点 */
+.feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.feature-icon {
+  font-size: 24rpx;
+}
+
+.feature-text {
+  font-size: 28rpx;
+  color: #333;
+}
